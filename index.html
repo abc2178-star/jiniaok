@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masonry Image Gallery</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Masonry support */
+    .masonry {
+      column-gap: 1rem;
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <h1 class="text-center text-3xl font-bold py-8">
+    Your beautyful Photo
+  </h1>
+
+  <!-- Gallery -->
+  <section class="max-w-7xl mx-auto px-4">
+    <div class="masonry columns-1 sm:columns-2 md:columns-3 lg:columns-4">
+
+      <!-- Image Box -->
+      <div class="masonry-item bg-white p-3 rounded-xl shadow">
+        <img
+          src="1.jpg"
+          class="gallery-img w-full h-auto object-contain cursor-pointer"
+        />
+      </div>
+
+      <div class="masonry-item bg-white p-3 rounded-xl shadow">
+        <img
+          src="2.jpg"
+          class="gallery-img w-full h-auto object-contain cursor-pointer"
+        />
+      </div>
+
+      <div class="masonry-item bg-white p-3 rounded-xl shadow">
+        <img
+          src="3.jpg"
+          class="gallery-img w-full h-auto object-contain cursor-pointer"
+        />
+      </div>
+
+      <div class="masonry-item bg-white p-3 rounded-xl shadow">
+        <img
+          src="4.jpg"
+          class="gallery-img w-full h-auto object-contain cursor-pointer"
+        />
+      </div>
+
+      <div class="masonry-item bg-white p-3 rounded-xl shadow">
+        <img
+          src="1.jpg"
+          class="gallery-img w-full h-auto object-contain cursor-pointer"
+        />
+      </div>
+
+    </div>
+  </section>
+  <!-- heading -->
+   <h2 class="text-3xl md:text-4xl font-bold text-blue-600 hover:text-blue-800 transition-colors duration-300 text-center my-6 cursor-pointer">
+    আমার সাথে যোগাযোগ করতে এখানে ক্লিক কর
+</h2>
+
+  <!-- button  -->
+  <div class="flex items-center justify-center mt-[50px] bg-gray-100">
+  <a href="https://www.snapchat.com/add/a56082236?share_id=HEC9OcYA65Y&locale=en-GB" class="inline-flex items-center px-6 py-3 bg-yellow-500 text-white font-semibold rounded-lg shadow-lg hover:bg-yellow-700 transition-colors">
+    <img src="snap.jpg" alt="Logo" class="w-6 h-6 mr-2">
+    Snapchat
+</a>
+
+
+</div>
+  <!-- Lightbox -->
+  <div id="lightbox"
+       class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
+    <span id="closeBtn"
+          class="absolute top-6 right-8 text-white text-4xl cursor-pointer">
+      &times;
+    </span>
+
+    <img id="lightboxImg"
+         class="max-h-[90vh] w-auto object-contain rounded-xl shadow-2xl" />
+  </div>
+
+
+  <!-- JS -->
+  <script>
+    const images = document.querySelectorAll('.gallery-img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('closeBtn');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      });
+    });
+
+    closeBtn.onclick = () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    };
+
+    lightbox.onclick = (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+    };
+  </script>
+
+</body>
+</html>
